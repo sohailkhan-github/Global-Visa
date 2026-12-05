@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: visaflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: visaflow
+      POSTGRES_USER: visaflow
+      POSTGRES_PASSWORD: visaflow_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - visaflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U visaflow -d visaflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Optional lightweight DB browser: http://localhost:8080
+  adminer:
+    image: adminer:latest
+    container_name: visaflow-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["tools"]
+
+volumes:
+  visaflow_pgdata:

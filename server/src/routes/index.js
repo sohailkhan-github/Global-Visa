@@ -1,0 +1,30 @@
+import { Router } from 'express';
+import { authRouter } from '../modules/auth/auth.routes.js';
+import { countriesRouter } from '../modules/countries/countries.routes.js';
+import { policiesRouter } from '../modules/policies/policies.routes.js';
+import { adminPoliciesRouter } from '../modules/policies/policies.admin.routes.js';
+import { applicationsRouter } from '../modules/applications/applications.routes.js';
+import { documentsRouter } from '../modules/documents/documents.routes.js';
+import { adminRouter } from '../modules/admin/admin.routes.js';
+import { contentRouter } from '../modules/content/content.routes.js';
+import { contentAdminRouter } from '../modules/content/content.admin.routes.js';
+import { settingsRouter } from '../modules/settings/settings.routes.js';
+import { workflowRouter } from '../modules/workflow/workflow.routes.js';
+import { reportsRouter } from '../modules/reports/reports.routes.js';
+import { accountsRouter } from '../modules/accounts/accounts.routes.js';
+
+export const apiRouter = Router();
+
+apiRouter.use('/auth', authRouter);
+apiRouter.use('/countries', countriesRouter);
+apiRouter.use('/policies', policiesRouter);
+apiRouter.use('/applications', applicationsRouter);
+apiRouter.use('/documents', documentsRouter);
+apiRouter.use('/content', contentRouter);
+apiRouter.use('/admin/policies', adminPoliciesRouter);
+apiRouter.use('/admin/content', contentAdminRouter);
+apiRouter.use('/admin/settings', settingsRouter);
+apiRouter.use('/admin/workflow', workflowRouter);
+apiRouter.use('/admin/reports', reportsRouter);
+apiRouter.use('/admin/accounts', accountsRouter);
+apiRouter.use('/admin', adminRouter);
